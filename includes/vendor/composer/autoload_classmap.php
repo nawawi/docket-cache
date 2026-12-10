@@ -10,6 +10,7 @@ return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'Nawawi\\DocketCache\\Becache' => $baseDir . '/includes/src/Becache.php',
     'Nawawi\\DocketCache\\Bepart' => $baseDir . '/includes/src/Bepart.php',
+    'Nawawi\\DocketCache\\CacheStream' => $baseDir . '/includes/src/CacheStream.php',
     'Nawawi\\DocketCache\\Canopt' => $baseDir . '/includes/src/Canopt.php',
     'Nawawi\\DocketCache\\CliOpcache' => $baseDir . '/includes/src/CliOpcache.php',
     'Nawawi\\DocketCache\\Command' => $baseDir . '/includes/src/Command.php',

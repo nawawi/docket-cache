@@ -883,6 +883,21 @@ class Filesystem
     }
 
     /**
+     * opcache_may_be_stale.
+     */
+    public function opcache_may_be_stale()
+    {
+        static $stale = null;
+        if (null === $stale) {
+            // Without invalidate, OPcache serves the old copy of a rewritten file until it revalidates.
+            // CLI uses OPcache only with opcache.enable_cli.
+            $stale = $this->is_opcache_enable() && !$this->opcache_can_invalidate() && ('cli' !== \PHP_SAPI || (bool) @\ini_get('opcache.enable_cli'));
+        }
+
+        return $stale;
+    }
+
+    /**
      * opcache_is_cached.
      */
     public function opcache_is_cached($file)
@@ -1305,7 +1320,7 @@ class Filesystem
     /**
      * cache_get.
      */
-    public function cache_get($file)
+    public function cache_get($file, $check_stale = false)
     {
         $file = preg_replace('@(\.\.\/|\.\/)@', '', $file);
         if (!@is_file($file) || empty($this->filesize($file))) {
@@ -1331,8 +1346,20 @@ class Filesystem
         // include when we can read, try to avoid fatal error.
         // LOCK_SH = shared lock
         if (flock($handle, \LOCK_SH)) {
+            // First line from disk (hash, timeout, write time), to tell if include returned an older copy from OPcache.
+            $head = null;
+            if ($check_stale && $this->opcache_may_be_stale() && preg_match('@^<\?php /\*dc:([0-9a-f]+) (\d+) (\d+)\*/@', (string) @fread($handle, 128), $match)) {
+                $head = $match;
+            }
+
             try {
                 $data = @include $file;
+
+                // Older copy from OPcache. Read the file again through a stream that OPcache does not cache.
+                if (null !== $head && \is_array($data) && ($head[1] !== ($data['hash'] ?? '') || (int) $head[2] !== (int) ($data['timeout'] ?? 0) || (int) $head[3] !== (int) ($data['timestamp'] ?? 0))) {
+                    $fresh = CacheStream::path($file);
+                    $data = false !== $fresh ? @include $fresh : false;
+                }
             } catch (\Throwable $e) {
                 $error = $e->getMessage();
 

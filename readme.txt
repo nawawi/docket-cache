@@ -2,9 +2,9 @@
 Contributors: nawawijamili
 Tags: object cache, OPcache, cache, database, performance
 Requires at least: 5.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2.5
-Stable tag: 26.04.12
+Stable tag: 26.04.13
 License: MIT
 License URI: https://github.com/nawawi/docket-cache/blob/master/LICENSE.txt
 Donate link: https://docketcache.com/#sponsor
@@ -180,6 +180,9 @@ You can, but if your VPS supports Redis, we recommend using Redis for better per
 Please do manually remove wp-content/object-cache.php and wp-content/cache/docket-cache if an error occurs during updates. Thanks.
 
 == Changelog ==
+= 26.04.13 =
+- Fixed: Filesystem::cache_get() -> Stale cache when the host blocks opcache_invalidate(), WooCommerce did not add products to the cart.
+
 = 26.04.12 =
 - Added: DOCKET_CACHE_SKIP_UNCHANGED constant and "Skip Unchanged Cache Writes" option to turn it off.
 - Fixed: Command::dropino_update() -> Wrong command in the WP-CLI help example.

@@ -1491,7 +1491,7 @@ class WP_Object_Cache
             }
         }
 
-        $data = $this->fs()->cache_get($file);
+        $data = $this->fs()->cache_get($file, true);
         if (false === $data) {
             if (!$this->skip_stats($group) && !$this->fs()->is_transient($group)) {
                 $this->dc_log('miss', $logkey, $group.':'.$key);
@@ -1812,10 +1812,9 @@ class WP_Object_Cache
         // and maxttl constants.
         $meta['timeout'] = $timeout;
 
-        // Content hash, to skip unchanged writes. Scalars and empty values were not serialized above.
-        if ($this->skip_unchanged) {
-            $meta['hash'] = $this->dc_content_hash($meta, isset($serialized) ? $serialized : serialize($data));
-        }
+        // Content hash, to skip unchanged writes and to spot an older copy from OPcache. Scalars and empty values were not serialized above.
+        // Always written, the process that reads the file may use OPcache when this one does not.
+        $meta['hash'] = $this->dc_content_hash($meta, isset($serialized) ? $serialized : serialize($data));
 
         // Before code_stub.
         $meta['data'] = $data;
@@ -1862,9 +1861,10 @@ class WP_Object_Cache
         }
 
         $file = $this->get_file_path($cache_key, $group);
-        $meta['data'] = $data;
         $meta['type'] = \gettype($data); // old type may not fit new data
-        unset($meta['hash'], $this->dc_hash[$group][$cache_key]); // hash is for the old data
+        $meta['hash'] = $this->dc_content_hash($meta, serialize($data)); // new data, new hash
+        $meta['data'] = $data;
+        $this->dc_hash[$group][$cache_key] = $meta['hash'];
 
         if (true === $this->dc_code($file, $meta)) {
             return true;

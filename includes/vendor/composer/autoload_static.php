@@ -39,6 +39,7 @@ class ComposerStaticInit71169967e8f502f7da209e4236957996
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Nawawi\\DocketCache\\Becache' => __DIR__ . '/../../..' . '/includes/src/Becache.php',
         'Nawawi\\DocketCache\\Bepart' => __DIR__ . '/../../..' . '/includes/src/Bepart.php',
+        'Nawawi\\DocketCache\\CacheStream' => __DIR__ . '/../../..' . '/includes/src/CacheStream.php',
         'Nawawi\\DocketCache\\Canopt' => __DIR__ . '/../../..' . '/includes/src/Canopt.php',
         'Nawawi\\DocketCache\\CliOpcache' => __DIR__ . '/../../..' . '/includes/src/CliOpcache.php',
         'Nawawi\\DocketCache\\Command' => __DIR__ . '/../../..' . '/includes/src/Command.php',

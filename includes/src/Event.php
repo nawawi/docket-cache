@@ -364,7 +364,7 @@ final class Event
                 continue;
             }
 
-            $data = $this->pt->cache_get($fx);
+            $data = $this->pt->cache_get($fx, true);
             $is_timeout = false;
             if (false !== $data) {
                 unset($data['data']);
