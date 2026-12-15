@@ -590,6 +590,10 @@ class Command extends WP_CLI_Command
             $this->print_stdout($this->title(__('Cleanup Stale Cache', 'docket-cache'), $pad).$collect->cleanup_stalecache);
         }
 
+        if ($collect->cleanup_chunkdir > 0) {
+            $this->print_stdout($this->title(__('Cleanup Chunk Directories', 'docket-cache'), $pad).$collect->cleanup_chunkdir);
+        }
+
         $this->print_stdout($line);
         $this->print_stdout($this->title(__('Total Cache Cleanup', 'docket-cache'), $pad).$collect->cache_cleanup);
         $this->print_stdout($this->title(__('Total Cache Ignored', 'docket-cache'), $pad).$collect->cache_ignore);

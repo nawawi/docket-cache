@@ -4,7 +4,7 @@ Tags: object cache, OPcache, cache, database, performance
 Requires at least: 5.4
 Tested up to: 7.2
 Requires PHP: 7.2.5
-Stable tag: 26.04.13
+Stable tag: 26.04.14
 License: MIT
 License URI: https://github.com/nawawi/docket-cache/blob/master/LICENSE.txt
 Donate link: https://docketcache.com/#sponsor
@@ -180,6 +180,10 @@ You can, but if your VPS supports Redis, we recommend using Redis for better per
 Please do manually remove wp-content/object-cache.php and wp-content/cache/docket-cache if an error occurs during updates. Thanks.
 
 == Changelog ==
+= 26.04.14 =
+- Fixed: Filesystem::cache_get() -> Stale cache when PHP processes do not share OPcache.
+- Fixed: Event::garbage_collector() -> Empty chunk cache folders were never removed.
+
 = 26.04.13 =
 - Fixed: Filesystem::cache_get() -> Stale cache when the host blocks opcache_invalidate(), WooCommerce did not add products to the cart.
 

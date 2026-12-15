@@ -554,6 +554,15 @@ class Filesystem
         $nwdcx_suppresserrors = nwdcx_suppresserrors(true);
 
         $ok = $this->put($tmpfile, $data, 'cb', true);
+
+        // The garbage collector may remove an empty chunk folder before the write. Create it again and retry once.
+        if (false === $ok) {
+            clearstatcache(true, $dir);
+            if (!@is_dir($dir) && $this->mkdir_p($dir)) {
+                $ok = $this->put($tmpfile, $data, 'cb', true);
+            }
+        }
+
         if (true === $ok) {
             try {
                 clearstatcache(true, $tmpfile);
@@ -659,6 +668,95 @@ class Filesystem
         }
 
         return false;
+    }
+
+    /**
+     * remove cache file left in a chunk folder after Chunk Cache Directory is turned off.
+     */
+    public function remove_chunk_cache($cache_path, $file)
+    {
+        static $base = [];
+
+        if (nwdcx_construe('CHUNKCACHEDIR')) {
+            return false;
+        }
+
+        // scanfiles() returns real paths.
+        if (!isset($base[$cache_path])) {
+            $path = realpath($cache_path);
+            $base[$cache_path] = false === $path ? false : rtrim(nwdcx_normalizepath($path), '/').'/';
+        }
+
+        // Only a cache file in its own chunk folder under this cache path, not under network-1/.
+        $file = nwdcx_normalizepath($file);
+        $name = basename($file);
+        $part = explode('-', substr($name, 0, -4), 2);
+        if (false === $base[$cache_path] || 2 !== \count($part) || $base[$cache_path].$this->get_chunk_path($part[0], $part[1]).$name !== $file || !$this->is_docketcachefile($file)) {
+            return false;
+        }
+
+        return $this->unlink($file, true);
+    }
+
+    /**
+     * remove_empty_chunkdir.
+     */
+    public function remove_empty_chunkdir($dir, $minage = 60)
+    {
+        $dir = nwdcx_normalizepath(realpath($dir));
+        if (false === $dir || !@is_dir($dir) || !@is_writable($dir) || !$this->is_docketcachedir($dir)) {
+            return 0;
+        }
+
+        clearstatcache();
+
+        // Stop at the request time limit, like cachedir_flush().
+        $max_execution_time = $this->get_max_execution_time(180);
+        $deadline = $max_execution_time > 0 && \defined('WP_START_TIMESTAMP') ? WP_START_TIMESTAMP + $max_execution_time : 0;
+
+        return $this->rmdir_chunk($dir, 1, time() - (int) $minage, $deadline);
+    }
+
+    /**
+     * rmdir_chunk.
+     */
+    private function rmdir_chunk($dir, $level, $mtime, $deadline)
+    {
+        $cnt = 0;
+
+        try {
+            $iterator = new \DirectoryIterator($dir);
+        } catch (\Throwable $e) {
+            return $cnt;
+        }
+
+        foreach ($iterator as $object) {
+            // Chunk folders only: cache/docket-cache/93/b2/8a/. Skips dots, cache files, network-1/ and other folders.
+            $name = $object->getFilename();
+            if (2 !== \strlen($name) || !@preg_match('@^[0-9a-f]{2}$@', $name) || $object->isLink() || !$object->isDir()) {
+                continue;
+            }
+
+            if ($deadline > 0 && microtime(true) > $deadline) {
+                break;
+            }
+
+            $path = $dir.'/'.$name;
+
+            // Read before the subfolders go, removing them updates it.
+            $ft = $object->getMTime();
+
+            if ($level < 3) {
+                $cnt += $this->rmdir_chunk($path, $level + 1, $mtime, $deadline);
+            }
+
+            // rmdir() fails on a folder that is not empty. A folder changed after $mtime may be about to get a cache file.
+            if ($ft <= $mtime && @rmdir($path)) {
+                ++$cnt;
+            }
+        }
+
+        return $cnt;
     }
 
     /**
@@ -889,9 +987,10 @@ class Filesystem
     {
         static $stale = null;
         if (null === $stale) {
-            // Without invalidate, OPcache serves the old copy of a rewritten file until it revalidates.
+            // OPcache serves the old copy of a rewritten file until it revalidates, also when this process can invalidate.
+            // Invalidate only reaches the OPcache of this process, not other PHP processes (CGI, FastCGI, LSAPI) or servers.
             // CLI uses OPcache only with opcache.enable_cli.
-            $stale = $this->is_opcache_enable() && !$this->opcache_can_invalidate() && ('cli' !== \PHP_SAPI || (bool) @\ini_get('opcache.enable_cli'));
+            $stale = $this->is_opcache_enable() && ('cli' !== \PHP_SAPI || (bool) @\ini_get('opcache.enable_cli'));
         }
 
         return $stale;
@@ -1164,7 +1263,7 @@ class Filesystem
                     if ($object->isFile()) {
                         $fx = $object->getPathName();
 
-                        if (!$this->remove_non_chunk_cache($dir, $fx)) {
+                        if (!$this->remove_non_chunk_cache($dir, $fx) && !$this->remove_chunk_cache($dir, $fx)) {
                             $fs = $object->getSize();
 
                             if ($cnt >= $maxfile) {

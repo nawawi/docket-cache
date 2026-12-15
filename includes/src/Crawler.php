@@ -14,7 +14,7 @@ namespace Nawawi\DocketCache;
 
 final class Crawler
 {
-    private static $version = '26.04.13';
+    private static $version = '26.04.14';
     public static $send_cookie = false;
 
     private static function is_local_url($url)

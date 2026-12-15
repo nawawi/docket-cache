@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Docket Cache 26.04.13\n"
+"Project-Id-Version: Docket Cache 26.04.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/docket-cache\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T17:27:52+00:00\n"
+"POT-Creation-Date: 2026-12-15T12:59:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: docket-cache\n"
@@ -99,7 +99,7 @@ msgid "Run Garbage Collector"
 msgstr ""
 
 #: includes/admin/config.php:18
-#: includes/src/Plugin.php:1614
+#: includes/src/Plugin.php:1617
 #: includes/src/View.php:312
 msgid "Configuration"
 msgstr ""
@@ -244,15 +244,15 @@ msgstr ""
 
 #: includes/admin/cronbot.php:20
 #: includes/src/Plugin.php:170
-#: includes/src/Plugin.php:1835
-#: includes/src/Plugin.php:1836
-#: includes/src/Plugin.php:1843
-#: includes/src/Plugin.php:1845
+#: includes/src/Plugin.php:1838
+#: includes/src/Plugin.php:1839
+#: includes/src/Plugin.php:1846
+#: includes/src/Plugin.php:1848
 msgid "Not Available"
 msgstr ""
 
 #: includes/admin/cronbot.php:32
-#: includes/src/Plugin.php:1577
+#: includes/src/Plugin.php:1580
 #: includes/src/View.php:299
 msgid "Cronbot"
 msgstr ""
@@ -324,7 +324,7 @@ msgstr ""
 
 #: includes/admin/log.php:21
 #: includes/src/Canopt.php:166
-#: includes/src/Plugin.php:1603
+#: includes/src/Plugin.php:1606
 #: includes/src/View.php:309
 msgid "Cache Log"
 msgstr ""
@@ -583,8 +583,8 @@ msgid "Web Proxy"
 msgstr ""
 
 #: includes/admin/overview.php:35
-#: includes/src/Plugin.php:1566
-#: includes/src/Plugin.php:1905
+#: includes/src/Plugin.php:1569
+#: includes/src/Plugin.php:1908
 #: includes/src/View.php:296
 msgid "Overview"
 msgstr ""
@@ -1371,21 +1371,25 @@ msgid "Cleanup Stale Cache"
 msgstr ""
 
 #: includes/src/Command.php:594
+msgid "Cleanup Chunk Directories"
+msgstr ""
+
+#: includes/src/Command.php:598
 #: includes/src/ReqAction.php:897
 msgid "Total Cache Cleanup"
 msgstr ""
 
-#: includes/src/Command.php:595
+#: includes/src/Command.php:599
 #: includes/src/ReqAction.php:898
 msgid "Total Cache Ignored"
 msgstr ""
 
-#: includes/src/Command.php:596
+#: includes/src/Command.php:600
 #: includes/src/ReqAction.php:899
 msgid "Total Cache File"
 msgstr ""
 
-#: includes/src/Command.php:598
+#: includes/src/Command.php:602
 msgid "Executing the garbage collector completed."
 msgstr ""
 
@@ -1626,45 +1630,45 @@ msgstr[1] ""
 msgid "Docket Cache plugin requires PHP 7.2.5 or greater."
 msgstr ""
 
-#: includes/src/Plugin.php:1236
-#: includes/src/Plugin.php:1262
+#: includes/src/Plugin.php:1239
+#: includes/src/Plugin.php:1265
 msgid "The log is empty. No data is available."
 msgstr ""
 
-#: includes/src/Plugin.php:1589
+#: includes/src/Plugin.php:1592
 #: includes/src/View.php:303
 msgid "OPcache"
 msgstr ""
 
 #. translators: %s: url
-#: includes/src/Plugin.php:1699
+#: includes/src/Plugin.php:1702
 msgid "The object-cache.php Drop-In is outdated. Please click <strong>Re-Install</strong> to update it now. <br><br><a href=\"%s\" style=\"min-width:100px;text-align:center;font-wight:bold;\" class=\"button button-primary\">Re-Install</a>"
 msgstr ""
 
 #. translators: %1$s: url install, %2$s = url dismiss
-#: includes/src/Plugin.php:1703
+#: includes/src/Plugin.php:1706
 msgid "An unknown object-cache.php Drop-In was found. Please click <strong>Install</strong> to use <strong>Docket Cache</strong>. <br><br><a href=\"%1$s\" style=\"min-width:100px;text-align:center;font-weight:bold;\" class=\"button button-primary button-small\">Install</a>&nbsp;<a href=\"%2$s\" style=\"min-width:100px;text-align:center;font-weight:bold;\" class=\"button button-secondary button-small\">Dismiss</a>"
 msgstr ""
 
-#: includes/src/Plugin.php:1708
+#: includes/src/Plugin.php:1711
 msgid "The Object Cache feature has been disabled at runtime."
 msgstr ""
 
 #. translators: %s: version
-#: includes/src/Plugin.php:1876
-#: includes/src/Plugin.php:1891
+#: includes/src/Plugin.php:1879
+#: includes/src/Plugin.php:1894
 msgid "Version %s"
 msgstr ""
 
-#: includes/src/Plugin.php:1906
+#: includes/src/Plugin.php:1909
 msgid "Configure"
 msgstr ""
 
-#: includes/src/Plugin.php:1918
+#: includes/src/Plugin.php:1921
 msgid "Docs"
 msgstr ""
 
-#: includes/src/Plugin.php:1919
+#: includes/src/Plugin.php:1922
 msgid "Sponsor"
 msgstr ""
 

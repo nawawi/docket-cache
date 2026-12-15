@@ -990,6 +990,9 @@ final class Plugin extends Bepart
 
         if ($this->cf()->is_dctrue('FLUSH_SHUTDOWN', true)) {
             $this->cachedir_flush($this->cache_path, true);
+
+            // The garbage collector stops with the plugin, remove the empty chunk folders now.
+            $this->remove_empty_chunkdir($this->cache_path, 0);
         }
 
         $this->flush_log();

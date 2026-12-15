@@ -210,6 +210,7 @@ final class Event
             'cache_ignore' => 0,
             'cleanup_failed' => 0,
             'cleanup_stalecache' => 0,
+            'cleanup_chunkdir' => 0,
         ];
 
         clearstatcache();
@@ -297,6 +298,11 @@ final class Event
                 $ft = filemtime($fx);
 
                 $this->pt->remove_non_chunk_cache($this->pt->cache_path, $fx);
+
+                // Chunk Cache Directory is off, nothing reads this file.
+                if ($this->pt->remove_chunk_cache($this->pt->cache_path, $fx)) {
+                    continue;
+                }
             } catch (\Throwable $e) {
                 nwdcx_throwable(__METHOD__, $e);
                 continue;
@@ -580,6 +586,9 @@ final class Event
             $filesize_total += $fs;
             ++$file_cache_count;
         } // foreach1
+
+        // Empty chunk folders, also those left after Chunk Cache Directory was turned off.
+        $collect->cleanup_chunkdir = $this->pt->remove_empty_chunkdir($this->pt->cache_path, 60);
 
         @unlink($gcisrun_lock);
 

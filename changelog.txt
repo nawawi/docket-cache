@@ -1,3 +1,7 @@
+= v26.04.14 (2026-12-15) =
+- Fixed: Filesystem::cache_get() -> Stale cache when PHP processes do not share OPcache.
+- Fixed: Event::garbage_collector() -> Empty chunk cache folders were never removed.
+
 = v26.04.13 (2026-12-11) =
 - Fixed: Filesystem::cache_get() -> Stale cache when the host blocks opcache_invalidate(), WooCommerce did not add products to the cart.
 
