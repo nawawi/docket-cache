@@ -1,4 +1,4 @@
-= v26.04.14 (2026-12-15) =
+= v26.04.14 (2026-12-27) =
 - Fixed: Filesystem::cache_get() -> Stale cache when PHP processes do not share OPcache.
 - Fixed: Event::garbage_collector() -> Empty chunk cache folders were never removed.
 
